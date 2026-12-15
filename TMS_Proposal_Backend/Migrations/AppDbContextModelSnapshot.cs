@@ -100,6 +100,40 @@ namespace TMS_Proposal_Backend.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("TMS_Proposal_Backend.Models.Core.GroupRequestInformation", b =>
+                {
+                    b.Property<Guid>("GroupRequestId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedDated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CustomerName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("JobDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("JobType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("TransportationInfo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("GroupRequestId");
+
+                    b.ToTable("GroupRequestInformations");
+                });
+
             modelBuilder.Entity("TMS_Proposal_Backend.Models.Master.Truck", b =>
                 {
                     b.Property<Guid>("TruckId")
@@ -187,10 +221,15 @@ namespace TMS_Proposal_Backend.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<Guid>("RequestId")
+                    b.Property<Guid?>("GroupRequestId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("RequestId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("GroupRequestId");
 
                     b.HasIndex("RequestId");
 
@@ -232,11 +271,15 @@ namespace TMS_Proposal_Backend.Migrations
 
             modelBuilder.Entity("TMS_Proposal_Backend.Models.RequestAttachment", b =>
                 {
+                    b.HasOne("TMS_Proposal_Backend.Models.Core.GroupRequestInformation", "GroupRequests")
+                        .WithMany("GroupRequestAttachments")
+                        .HasForeignKey("GroupRequestId");
+
                     b.HasOne("TMS_Proposal_Backend.Models.Request", "Request")
                         .WithMany("Attachments")
-                        .HasForeignKey("RequestId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("RequestId");
+
+                    b.Navigation("GroupRequests");
 
                     b.Navigation("Request");
                 });
@@ -246,6 +289,11 @@ namespace TMS_Proposal_Backend.Migrations
                     b.Navigation("AuditLogs");
 
                     b.Navigation("Requests");
+                });
+
+            modelBuilder.Entity("TMS_Proposal_Backend.Models.Core.GroupRequestInformation", b =>
+                {
+                    b.Navigation("GroupRequestAttachments");
                 });
 
             modelBuilder.Entity("TMS_Proposal_Backend.Models.Request", b =>

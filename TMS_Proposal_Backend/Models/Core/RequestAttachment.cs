@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using TMS_Proposal_Backend.Models.Core;
 
 namespace TMS_Proposal_Backend.Models
 {
@@ -8,8 +9,11 @@ namespace TMS_Proposal_Backend.Models
         [Key]
         public Guid Id { get; set; } = Guid.NewGuid();
 
-        [Required]
-        public Guid RequestId { get; set; }
+        public Guid? GroupRequestId { get; set; }
+        [ForeignKey("GroupRequestId")]
+        public GroupRequestInformation? GroupRequests { get; set; }
+
+        public Guid? RequestId { get; set; }
 
         [ForeignKey("RequestId")]
         public Request? Request { get; set; }
