@@ -27,6 +27,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(conn
 builder.Services.AddScoped<ISignUpRepository, SignUpRepository>();
 builder.Services.AddScoped<ISignInRepository, SignInRepository>();
 builder.Services.AddScoped<IRequestRepository, RequestRepository>();
+builder.Services.AddScoped<IGroupRequestRepository, GroupRequestRepository>();
 builder.Services.AddScoped<IAuditsLogRepoitory, AuditsLogRepository>();
 builder.Services.AddScoped<ITruckRepository, TruckRepository>();
 
@@ -35,6 +36,7 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<ISignUpService, SignUpService>();
 builder.Services.AddScoped<ISignInService, SignInService>();
 builder.Services.AddScoped<IRequestService, RequestService>();
+builder.Services.AddScoped<IGroupRequestService, GroupRequestService>();
 builder.Services.AddScoped<IAuditsLogService, AuditsLogService>();
 builder.Services.AddHttpContextAccessor();
 // Truck Service DI
